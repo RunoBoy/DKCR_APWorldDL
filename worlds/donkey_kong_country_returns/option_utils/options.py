@@ -166,8 +166,12 @@ class Grab(Toggle):
     When enabled, shuffles your ability to grab into the item pool.
     """
     display_name = "Randomize Grab"
-    visibility = Visibility.none
 
+class Duck(Toggle):
+    """
+    When enabled, shuffles your ability to duck into the item pool.
+    """
+    display_name = "Randomize Duck"
 
 class Blow(Toggle):
     """
@@ -677,6 +681,7 @@ class DKCROptions(PerGameCommonOptions):
     kong_barrel: KongBarrel
     roll: Roll
     grab: Grab
+    duck: Duck
     blow: Blow
     ground_pound: GroundPound
     level_clear_type: LevelClearType
@@ -745,6 +750,7 @@ class DKCROptions(PerGameCommonOptions):
             "kong_barrel",
             "roll",
             "grab",
+            "duck",
             "blow",
             "ground_pound",
             "level_clear_type",
@@ -826,7 +832,7 @@ option_groups = [
     ),
     OptionGroup(
         "Moveset options",
-        [Roll, Grab, Blow, GroundPound]
+        [Roll, Grab, Duck, Blow, GroundPound]
     ),
     OptionGroup(
         "Misc options",
@@ -859,6 +865,8 @@ def handle_ut_yamless(dkcr_world, slot_data: dict[str, Any] | None) -> dict[str,
     dkcr_world.options.smog_clear.value = slot_data["smog_clear"]
     dkcr_world.options.lift_off_launch.value = slot_data["lift_off_launch"]
     dkcr_world.options.factory_buttons.value = slot_data["factory_buttons"]
+    dkcr_world.options.grab.value = slot_data["grab"]
+    dkcr_world.options.duck.value = slot_data["duck"]
     dkcr_world.ut_level_clear_types = set(slot_data["level_clear_type_resolved"])
     dkcr_world.options.k_level.value = slot_data["k_level"]
     dkcr_world.options.k_level_requirement.value = slot_data["k_level_requirement"]
