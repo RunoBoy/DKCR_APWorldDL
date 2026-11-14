@@ -1,6 +1,7 @@
 from __future__ import annotations
 from typing import TYPE_CHECKING
 
+from BaseClasses import Region, Location, Item
 from ..data.constants import LevelName as Ln
 from ..item_utils.dkcr_item import DKCRItem
 from .dkcr_location import DKCRLocation
@@ -9,107 +10,88 @@ if TYPE_CHECKING:
     from ..world import DKCRWorld
 
 def create_events(dkcr_world: DKCRWorld):
-    dkcr_world.get_region(Ln.MUGLYS_MOUND).add_event(
-        location_name=f"{Ln.MUGLYS_MOUND} event",
-        item_name="Jungle boss beaten",
-        location_type=DKCRLocation,
-        item_type=DKCRItem
+    create_event_helper(dkcr_world.get_region(Ln.MUGLYS_MOUND),
+        f"{Ln.MUGLYS_MOUND} event",
+        "Jungle boss beaten"
     )
-    dkcr_world.get_region(Ln.PINCHIN_PIRATES).add_event(
-        location_name=f"{Ln.PINCHIN_PIRATES} event",
-        item_name="Beach boss beaten",
-        location_type=DKCRLocation,
-        item_type=DKCRItem
+    create_event_helper(dkcr_world.get_region(Ln.PINCHIN_PIRATES),
+        f"{Ln.PINCHIN_PIRATES} event",
+        "Beach boss beaten"
     )
-    dkcr_world.get_region(Ln.RUINED_ROOST).add_event(
-        location_name=f"{Ln.RUINED_ROOST} event",
-        item_name="Ruins boss beaten",
-        location_type=DKCRLocation,
-        item_type=DKCRItem
+    create_event_helper(dkcr_world.get_region(Ln.RUINED_ROOST),
+        f"{Ln.RUINED_ROOST} event",
+        "Ruins boss beaten"
     )
-    dkcr_world.get_region(Ln.THE_MOLE_TRAIN).add_event(
-        location_name=f"{Ln.THE_MOLE_TRAIN} event",
-        item_name="Cave boss beaten",
-        location_type=DKCRLocation,
-        item_type=DKCRItem
+    create_event_helper(dkcr_world.get_region(Ln.THE_MOLE_TRAIN),
+        f"{Ln.THE_MOLE_TRAIN} event",
+        "Cave boss beaten"
     )
-    dkcr_world.get_region(Ln.MANGORUBY_RUN).add_event(
-        location_name=f"{Ln.MANGORUBY_RUN} event",
-        item_name="Forest boss beaten",
-        location_type=DKCRLocation,
-        item_type=DKCRItem
+    create_event_helper(dkcr_world.get_region(Ln.MANGORUBY_RUN),
+        f"{Ln.MANGORUBY_RUN} event",
+        "Forest boss beaten"
     )
-    dkcr_world.get_region(Ln.THUGLYS_HIGHRISE).add_event(
-        location_name=f"{Ln.THUGLYS_HIGHRISE} event",
-        item_name="Cliff boss beaten",
-        location_type=DKCRLocation,
-        item_type=DKCRItem
+    create_event_helper(dkcr_world.get_region(Ln.THUGLYS_HIGHRISE),
+        f"{Ln.THUGLYS_HIGHRISE} event",
+        "Cliff boss beaten"
     )
-    dkcr_world.get_region(Ln.FOGGY_FUMES).add_event(
-        location_name=f"{Ln.FOGGY_FUMES} event",
-        item_name="Cleared smog",
-        location_type=DKCRLocation,
-        item_type=DKCRItem
+    create_event_helper(dkcr_world.get_region(Ln.FOGGY_FUMES),
+        f"{Ln.FOGGY_FUMES} event",
+        "Cleared smog"
     )
-    dkcr_world.get_region(Ln.FEATHER_FIEND).add_event(
-        location_name=f"{Ln.FEATHER_FIEND} event",
-        item_name="Factory boss beaten",
-        location_type=DKCRLocation,
-        item_type=DKCRItem
+    create_event_helper(dkcr_world.get_region(Ln.FEATHER_FIEND),
+        f"{Ln.FEATHER_FIEND} event",
+        "Factory boss beaten"
     )
-    dkcr_world.get_region(Ln.TIKI_TONG_TERROR).add_event(
-        location_name=f"{Ln.TIKI_TONG_TERROR} event",
-        item_name="Volcano boss beaten",
-        location_type=DKCRLocation,
-        item_type=DKCRItem
+    create_event_helper(dkcr_world.get_region(Ln.TIKI_TONG_TERROR),
+        f"{Ln.TIKI_TONG_TERROR} event",
+        "Volcano boss beaten"
     )
-    if dkcr_world.options.goal_option.value != 2 and dkcr_world.options.k_level.value == 0:
+
+    if dkcr_world.options.goal_option.value != 2:
         return
-    dkcr_world.get_region(Ln.PLATFORM_PANIC).add_event(
-        location_name=f"{Ln.PLATFORM_PANIC} event",
-        item_name="K Level beaten",
-        location_type=DKCRLocation,
-        item_type=DKCRItem
+
+    create_event_helper(dkcr_world.get_region(Ln.PLATFORM_PANIC),
+        f"{Ln.PLATFORM_PANIC} event",
+        "K level beaten"
     )
-    dkcr_world.get_region(Ln.TUMBLIN_TEMPLE).add_event(
-        location_name=f"{Ln.TUMBLIN_TEMPLE} event",
-        item_name="K Level beaten",
-        location_type=DKCRLocation,
-        item_type=DKCRItem
+    create_event_helper(dkcr_world.get_region(Ln.TUMBLIN_TEMPLE),
+        f"{Ln.TUMBLIN_TEMPLE} event",
+        "K level beaten"
     )
-    dkcr_world.get_region(Ln.SHIFTY_SMASHERS).add_event(
-        location_name=f"{Ln.SHIFTY_SMASHERS} event",
-        item_name="K Level beaten",
-        location_type=DKCRLocation,
-        item_type=DKCRItem
+    create_event_helper(dkcr_world.get_region(Ln.SHIFTY_SMASHERS),
+        f"{Ln.SHIFTY_SMASHERS} event",
+        "K level beaten"
     )
-    dkcr_world.get_region(Ln.JAGGED_JEWELS).add_event(
-        location_name=f"{Ln.JAGGED_JEWELS} event",
-        item_name="K Level beaten",
-        location_type=DKCRLocation,
-        item_type=DKCRItem
+    create_event_helper(dkcr_world.get_region(Ln.JAGGED_JEWELS),
+        f"{Ln.JAGGED_JEWELS} event",
+        "K level beaten"
     )
-    dkcr_world.get_region(Ln.BLAST_N_BOUNCE).add_event(
-        location_name=f"{Ln.BLAST_N_BOUNCE} event",
-        item_name="K Level beaten",
-        location_type=DKCRLocation,
-        item_type=DKCRItem
+    create_event_helper(dkcr_world.get_region(Ln.BLAST_N_BOUNCE),
+        f"{Ln.BLAST_N_BOUNCE} event",
+        "K level beaten"
     )
-    dkcr_world.get_region(Ln.PERILOUS_PASSAGE).add_event(
-        location_name=f"{Ln.PERILOUS_PASSAGE} event",
-        item_name="K Level beaten",
-        location_type=DKCRLocation,
-        item_type=DKCRItem
+    create_event_helper(dkcr_world.get_region(Ln.PERILOUS_PASSAGE),
+        f"{Ln.PERILOUS_PASSAGE} event",
+        "K level beaten"
     )
-    dkcr_world.get_region(Ln.TREACHEROUS_TRACK).add_event(
-        location_name=f"{Ln.TREACHEROUS_TRACK} event",
-        item_name="K Level beaten",
-        location_type=DKCRLocation,
-        item_type=DKCRItem
+    create_event_helper(dkcr_world.get_region(Ln.TREACHEROUS_TRACK),
+        f"{Ln.TREACHEROUS_TRACK} event",
+        "K level beaten"
     )
-    dkcr_world.get_region(Ln.FIVE_MONKEY_TRIAL).add_event(
-        location_name=f"{Ln.FIVE_MONKEY_TRIAL} event",
-        item_name="K Level beaten",
-        location_type=DKCRLocation,
-        item_type=DKCRItem
+    create_event_helper(dkcr_world.get_region(Ln.FIVE_MONKEY_TRIAL),
+        f"{Ln.FIVE_MONKEY_TRIAL} event",
+        "K level beaten"
     )
+
+def create_event_helper(region: Region,
+        loc_name: str,
+        item_name: str,
+        loc_type: type[Location] = DKCRLocation,
+        item_type: type[Item] = DKCRItem
+    ):
+        region.add_event(
+            location_name=loc_name,
+            item_name=item_name,
+            location_type=loc_type,
+            item_type=item_type
+        )
