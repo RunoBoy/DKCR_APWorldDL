@@ -85,6 +85,7 @@ class DKCRContext(CommonContext):
 
     def on_package(self, cmd: str, args: dict) -> None:
         if cmd == "Connected":
+            self.last_received_item_index = 0
             slot_data = args.get("slot_data")
             if slot_data is None:
                 return
