@@ -160,7 +160,7 @@ class DKCRGame:
             level_data + offset
         )
 
-        if level != 0x1 and level < 0xA:
+        if (level != 0x1 and level < 0xA) and not (level == 0x2 and world == 0x3):
             level_flags = self.dolphin.read_byte(specific_level_data + 0x3e)
 
             self.dolphin.write_byte(specific_level_data + 0x3e, level_flags & 0b11011111)
