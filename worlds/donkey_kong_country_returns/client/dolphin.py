@@ -73,6 +73,16 @@ class Dolphin:
         base_value = self.read_byte(address)
         self.write_byte(address, base_value | operation_value)
 
+    def read_and_write_word(self, address: int, operation_value: int) -> None:
+        """And a word with a value and save it to a specific address"""
+        base_value = self.read_word(address)
+        self.write_word(address, base_value & operation_value)
+
+    def read_and_write_byte(self, address: int, operation_value: int) -> None:
+        """And a byte with a value and save it to a specific address"""
+        base_value = self.read_byte(address)
+        self.write_byte(address, base_value & operation_value)
+
     def read_set_bit_in_bytes(self, address: int, size: int, bit_index: int) -> None:
         """Set a bit in a bitfield, counting from left to right."""
         if not 0 <= bit_index < size * 8:
