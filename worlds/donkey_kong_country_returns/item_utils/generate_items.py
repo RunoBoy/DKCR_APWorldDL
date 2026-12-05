@@ -105,7 +105,7 @@ def get_item_amount(dkcr_world: DKCRWorld, item: GameItems) -> int:
             return 0
 
     if item.display_name == GameItems.PROGRESSIVE_K_LEVEL_UNLOCK.display_name:
-        if dkcr_world.options.kong_letter_unlock_k_level.value == 1:
+        if dkcr_world.options.kong_letter_unlock_k_level.value == 1 or dkcr_world.options.k_level == 0:
             return 0
 
     if item.display_name == GameItems.JUNGLE_KEY.display_name:
