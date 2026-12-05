@@ -130,15 +130,15 @@ class Medals(Enum):
 
 class LevelData:
     def __init__(self, bitflags: int, medal: int, is_k_level: bool, is_gt: bool):
-        self.level_available = bitflags & 0x80 == 0x80
-        self.level_cleared = bitflags & 0x40 == 0x40
-        self.flag_to_play_level_clear_animation = bitflags & 0x20 == 0x20
-        self.all_puzzle_pieces_collected = bitflags & 0x10 == 0x10
-        self.kong_collected = bitflags & 0x8 == 0x8
-        self.cleared_with_super_guide = bitflags & 0x4 == 0x4
-        self.mirror_mode_cleared = bitflags & 0x1 == 0x1
+        self.level_available: bool = bitflags & 0x80 == 0x80
+        self.level_cleared: bool = bitflags & 0x40 == 0x40
+        self.flag_to_play_level_clear_animation: bool = bitflags & 0x20 == 0x20
+        self.all_puzzle_pieces_collected: bool = bitflags & 0x10 == 0x10
+        self.kong_collected: bool = bitflags & 0x8 == 0x8
+        self.cleared_with_super_guide: bool = bitflags & 0x4 == 0x4
+        self.mirror_mode_cleared: bool = bitflags & 0x1 == 0x1
 
-        self.medal = Medals(medal)
+        self.medal: Medals = Medals(medal)
 
-        self.is_k_level = is_k_level
-        self.is_gt = is_gt
+        self.is_k_level: bool = is_k_level
+        self.is_gt: bool = is_gt
