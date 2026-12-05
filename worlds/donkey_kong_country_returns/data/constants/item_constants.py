@@ -29,9 +29,9 @@ class ItemName(Enum):
     RAMBIS_SADDLE = "Rambi's Saddle"
     KONG_BARREL = "Kong Barrel"
     SQUAWKS = "Squawks"
-    RUN = "Run"
     ROLL = "Roll"
     GRAB = "Grab"
+    Duck = "Duck"
     BLOW = "Blow"
     GROUND_POUND = "Ground Pound"
     BALLOONX1 = "Balloons x 1"
@@ -78,6 +78,8 @@ class ItemOffset(IntEnum):
     ORB = 0x3000 # Rare Orbs
 
     ABILITY = 0x4000 # Moves, Vehicles
+    DUCK = ABILITY + 0x1
+    GRAB = ABILITY + 0x2
     UNLOCK = 0x5000 # Mirror Mode, FACTORY BUTTON
     MIRROR_SHARD = UNLOCK + 0x1
     MIRROR_MODE = UNLOCK + 0x2
