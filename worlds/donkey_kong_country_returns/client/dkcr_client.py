@@ -20,10 +20,10 @@ from ..data.constants.addresses.custom import CustomAddresses
 
 class DKCRClient:
     def __init__(self, ctx: DKCRContext, dkcr: DKCRGame) -> None:
-        self.ctx = ctx
-        self.dkcr = dkcr
-        self.dolphin_connected = False
-        self.sleep_time = 0.1
+        self.ctx: DKCRContext = ctx
+        self.dkcr: DKCRGame = dkcr
+        self.dolphin_connected: bool = False
+        self.sleep_time: float | int = 0.1
 
     async def run(self, exit_event: asyncio.Event) -> None:
         while not exit_event.is_set():
