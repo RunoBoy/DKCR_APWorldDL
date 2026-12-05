@@ -196,6 +196,10 @@ class DKCRClient:
                     self.dkcr.add_banana_coins(1)
                 case GameItems.RECOVERY_HEART:
                     self.dkcr.add_recovery_heart()
+                case GameItems.DUCK:
+                    self.dkcr.add_duck()
+                case GameItems.GRAB:
+                    self.dkcr.add_grab()
 
 
             self.ctx.last_received_item_index += 1
