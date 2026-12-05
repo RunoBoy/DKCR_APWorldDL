@@ -38,8 +38,7 @@ class DKCRClient:
     async def connect_client_to_dolphin(self) -> None:
         if not self.dkcr.connect() or not self.dkcr.check_in_rom():
             logger.info(
-                "Waiting for Donkey Kong Country Returns...\n"
-                "(Retry in 5sec)"
+                msg="Waiting for Donkey Kong Country Returns... (Retry in 5sec)"
             )
             self.dkcr.version = None
             self.dkcr.addresses = None
