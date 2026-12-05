@@ -532,6 +532,18 @@ class DKCRGame:
         """
         return self.dolphin.read_byte(CustomAddresses.K_LEVEL_UNLOCK)
 
+    def add_grab(self):
+        """
+        Enabling grabbing
+        """
+        self.dolphin.read_and_write_byte(CustomAddresses.ACTION_BITFIELD, 0x1)
+
+    def add_duck(self):
+        """
+        Enabling ducking
+        """
+        self.dolphin.read_and_write_byte(CustomAddresses.ACTION_BITFIELD, 0x2)
+
     def add_mirror_shard(self):
         """
         Adds amount of mirror shards items gotten
