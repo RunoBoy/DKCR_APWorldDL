@@ -1,5 +1,5 @@
 from .dolphin import Dolphin
-from ..data import LevelData, Medals
+from ..data import LevelData, Medals, WorldTypeEnum
 from ..data.constants.addresses.pal import PALAddresses
 from ..data.constants.dkcr_version import DKCRVersion
 from ..data.constants.addresses.ntscu_rev_1 import NTSCUAddresses
@@ -12,7 +12,7 @@ from ..data.levels import GameLevels
 
 class DKCRGame:
     def __init__(self, dolphin: Dolphin) -> None:
-        self.dolphin = dolphin
+        self.dolphin: Dolphin = dolphin
         self.version: DKCRVersion | None = None
         self.addresses = None
 
@@ -586,7 +586,7 @@ class DKCRGame:
         Returns a set of location ids for the world bundles that were achieved by the player
         """
         locations_to_send: set[int] = set()
-        game_world: GameWorlds = GameWorlds.get_world_from_world_index(world)
+        game_world: WorldTypeEnum = GameWorlds.get_world_from_world_index(world)
         puzzle_piece_set_checker: list[bool] = []
         kong_letter_set_checker: list[bool] = []
         level_clear_checker: list[bool] = []
