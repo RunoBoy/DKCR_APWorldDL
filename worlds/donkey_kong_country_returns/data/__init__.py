@@ -31,7 +31,7 @@ class LevelTypeEnum(Enum):
             if level.display_name == display_name:
                 return level
         raise ValueError(
-            f"{display_name!r} is not a valid {cls.__name__} diplay name"
+            f"{display_name!r} is not a valid {cls.__name__} display name"
         )
 
 class WorldTypeEnum(Enum):
