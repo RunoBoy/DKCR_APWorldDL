@@ -71,7 +71,7 @@ class WorldTypeEnum(Enum):
     @classmethod
     def get_level_from_world_and_level_index(cls, world_index: int, level_index: int) -> "LevelTypeEnum":
         for world in cls:
-            if world_index != world_index:
+            if world.world_index != world_index:
                 continue
             for level in world.level_list:
                 if level.level_index != level_index:
