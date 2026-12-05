@@ -346,6 +346,8 @@ class DKCRGame:
                 return self.dolphin.read_byte(CustomAddresses.KL_FCT)
             case GameWorlds.VOLCANO:
                 return self.dolphin.read_byte(CustomAddresses.KL_VLC)
+            case _:
+                raise ValueError(f"{world.value} is not a valid world")
 
     def read_keys(self, world: GameWorlds) -> bool:
         """
@@ -413,6 +415,8 @@ class DKCRGame:
                 return self.dolphin.read_byte(CustomAddresses.KEYS) & 0b1000000
             case GameWorlds.VOLCANO:
                 return self.dolphin.read_byte(CustomAddresses.KEYS) & 0b10000000
+            case _:
+                raise ValueError(f"{world.value} is not a valid world")
 
     def get_keys(self) -> set[int]:
         """
