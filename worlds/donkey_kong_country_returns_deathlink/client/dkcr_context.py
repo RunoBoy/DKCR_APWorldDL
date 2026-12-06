@@ -5,7 +5,7 @@ from .dkcr_command_processor import DKCRCommandProcessor
 from .dkcr_game_manager import create_game_manager
 
 class DKCRContext(CommonContext):
-    game = "Donkey Kong Country Returns (DeathLink)"
+    game = "Donkey Kong Country Returns"
     command_processor = DKCRCommandProcessor
     items_handling = 0b111
 
@@ -94,8 +94,8 @@ class DKCRContext(CommonContext):
             self.goal_option = slot_data.get("goal_option")
             self.golden_temple = slot_data.get("golden_temple")
 
-            self.death_link_enabled = bool(slot_data.get("death_link", False))
-            Utils.async_start(self.update_death_link(self.death_link_enabled))
+            self.death_link_enabled = True
+            Utils.async_start(self.update_death_link(True))
 
             self.rare_orbs_option = slot_data.get("rare_orbs")
             self.smog_clear_option = slot_data.get("smog_clear")

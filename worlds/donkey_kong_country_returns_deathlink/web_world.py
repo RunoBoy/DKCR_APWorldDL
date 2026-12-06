@@ -4,7 +4,7 @@ from worlds.AutoWorld import WebWorld
 from .option_utils.options import option_groups
 
 class DKCRWebWorld(WebWorld):
-    game = "Donkey Kong Country Returns (DeathLink)"
+    game = "Donkey Kong Country Returns"
 
     theme = "jungle"
 

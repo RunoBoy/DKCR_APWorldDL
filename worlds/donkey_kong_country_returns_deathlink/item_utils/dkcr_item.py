@@ -1,4 +1,4 @@
 from BaseClasses import Item
 
 class DKCRItem(Item):
-    game: str = "Donkey Kong Country Returns (DeathLink)"
+    game: str = "Donkey Kong Country Returns"
