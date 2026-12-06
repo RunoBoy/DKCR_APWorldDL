@@ -6,6 +6,7 @@ from .dkcr_game_manager import create_game_manager
 
 class DKCRContext(CommonContext):
     game = "Donkey Kong Country Returns"
+    tags = CommonContext.tags | {"DeathLink"}
     command_processor = DKCRCommandProcessor
     items_handling = 0b111
 
