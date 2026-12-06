@@ -1,4 +1,5 @@
 import asyncio
+import time
 
 import NetUtils
 from CommonClient import logger
@@ -24,6 +25,8 @@ class DKCRClient:
         self.dkcr = dkcr
         self.dolphin_connected = False
         self.sleep_time = 0.1
+        self.previous_lives: int | None = None
+        self.death_cooldown_until = 0.0
 
     async def run(self, exit_event: asyncio.Event) -> None:
         while not exit_event.is_set():
@@ -120,6 +123,33 @@ class DKCRClient:
             }])
 
         await self.ctx.check_locations(locations_to_send)
+        await self.handle_death_link()
+
+    async def handle_death_link(self) -> None:
+        if not self.ctx.death_link_enabled:
+            self.previous_lives = None
+            return
+
+        if not self.dkcr.is_in_level():
+            self.previous_lives = None
+            return
+
+        current_lives = self.dkcr.get_extra_lives()
+
+        if self.ctx.pending_death_link:
+            self.dkcr.kill_player()
+            self.ctx.pending_death_link = False
+            self.death_cooldown_until = time.time() + 3.0
+            self.previous_lives = current_lives
+            return
+
+        if self.previous_lives is None:
+            self.previous_lives = current_lives
+        elif time.time() >= self.death_cooldown_until and current_lives < self.previous_lives:
+            await self.ctx.send_death("Donkey Kong lost a life")
+            self.death_cooldown_until = time.time() + 3.0
+
+        self.previous_lives = current_lives
 
     def toggle_squawks(self, force_toggle_off: bool = False):
         if self.dkcr.get_squawks() == 1 or self.ctx.squawks_option == 0:

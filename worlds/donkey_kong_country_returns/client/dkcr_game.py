@@ -651,3 +651,11 @@ class DKCRGame:
                 count += 1
 
         return count
+
+    def get_extra_lives(self) -> int:
+        return self.dolphin.read_word(self.addresses.LIVES)
+
+    def kill_player(self) -> None:
+        """Set both Kong health values to zero during an in-level DeathLink."""
+        self.dolphin.write_word(self.addresses.DK_HEALTH, 0)
+        self.dolphin.write_word(self.addresses.DD_HEALTH, 0)

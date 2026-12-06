@@ -1,4 +1,5 @@
 from CommonClient import CommonContext, logger
+import Utils
 
 from .dkcr_command_processor import DKCRCommandProcessor
 from .dkcr_game_manager import create_game_manager
@@ -15,6 +16,8 @@ class DKCRContext(CommonContext):
     ) -> None:
         super().__init__(server_address, password)
         self.squawks_state = 0
+        self.death_link_enabled = False
+        self.pending_death_link = False
 
         self.last_received_item_index: int = 0
 
@@ -90,6 +93,10 @@ class DKCRContext(CommonContext):
                 return
             self.goal_option = slot_data.get("goal_option")
             self.golden_temple = slot_data.get("golden_temple")
+
+            self.death_link_enabled = bool(slot_data.get("death_link", False))
+            Utils.async_start(self.update_death_link(self.death_link_enabled))
+
             self.rare_orbs_option = slot_data.get("rare_orbs")
             self.smog_clear_option = slot_data.get("smog_clear")
             self.lift_off_launch_option = slot_data.get("lift_off_launch")
@@ -140,3 +147,8 @@ class DKCRContext(CommonContext):
             "want_reply": want_reply,
             "operations": operation
         }])
+
+    def on_deathlink(self, data: dict) -> None:
+        super().on_deathlink(data)
+        if self.death_link_enabled:
+            self.pending_death_link = True

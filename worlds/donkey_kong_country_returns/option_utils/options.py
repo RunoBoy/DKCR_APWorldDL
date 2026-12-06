@@ -32,7 +32,7 @@ class DeathLink(Toggle):
     Syncing deaths among other clients that have this option enabled.
     """
     display_name = "Death Link"
-    visibility = Visibility.none
+    default = True
 
 
 class GoldenTemple(Toggle):
